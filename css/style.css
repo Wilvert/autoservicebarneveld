@@ -727,3 +727,35 @@ p.banden-uitleg.banden-let-op { padding: 10px 12px; border-radius: 6px; backgrou
 .afspraak .diensten-raster label:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 720px) { .venster .diensten-raster label:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .diensten-raster label:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ---------- Voorpagina, rustiger (december 2026) ---------- */
+.diensten-rustig { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 32px; }
+.diensten-rustig .dienst-foto { display: block; margin-bottom: 16px; border-radius: 8px; overflow: hidden; }
+.diensten-rustig img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .4s; }
+.diensten-rustig li:hover img { transform: scale(1.03); }
+.diensten-rustig h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+.diensten-rustig h3 a { color: var(--blauw); text-decoration: none; }
+.diensten-rustig h3 a:hover { text-decoration: underline; }
+.diensten-rustig p { margin: 0; font-size: 15px; color: var(--grijs-80); }
+.ev-rustig { margin: 40px 0 0; font-size: 15px; color: var(--grijs-80); }
+.ev-rustig a { font-weight: 700; color: var(--blauw); }
+.waarom-raster.rustig { gap: 36px 40px; background: none; border: 0; border-radius: 0; overflow: visible; }
+.waarom-raster.rustig li { padding: 18px 0 0; background: none; border-top: 2px solid var(--grijs-20); }
+.waarom-raster.rustig h3 { margin: 0 0 6px; }
+.vertrouwen .ico { width: auto; height: auto; background: none; border-radius: 0; }
+.review-kaartje { background: var(--wit); color: var(--grijs); border: 1px solid var(--grijs-20); box-shadow: none; }
+.review-kaartje figcaption { color: var(--grijs-80); }
+.review-schrijf { background: none; color: var(--blauw); border: 1.5px solid var(--blauw-40); }
+.review-schrijf:hover { background: var(--blauw-20); }
+@media (max-width: 900px) { .diensten-rustig { grid-template-columns: 1fr 1fr; gap: 32px 20px; } }
+@media (max-width: 560px) { .diensten-rustig { grid-template-columns: 1fr; } .waarom-raster.rustig { gap: 24px; } }
+.over + .review { padding-top: 96px; }
+@media (max-width: 600px) { .over + .review { padding-top: 64px; } }
+@media (max-width: 560px) {
+  .diensten-rustig { gap: 22px; }
+  .diensten-rustig li { display: grid; grid-template-columns: 104px 1fr; column-gap: 16px; align-items: start; }
+  .diensten-rustig .dienst-foto { grid-row: span 2; margin: 0; }
+  .diensten-rustig img { aspect-ratio: 1; }
+  .diensten-rustig h3 { font-size: 17px; margin-bottom: 2px; }
+  .diensten-rustig p { font-size: 14px; }
+}

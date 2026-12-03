@@ -617,7 +617,6 @@ WAAROM = [
 
 def waarom_sectie():
     items = "\n".join(f"""        <li>
-          <span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ico}</g></svg></span>
           <h3>{e(kop)}</h3>
           <p>{tekst}</p>
         </li>""" for kop, tekst, ico in WAAROM)
@@ -628,7 +627,7 @@ def waarom_sectie():
         <h2 class="groot" id="waarom-titel">Dealerkwaliteit, zonder de omweg</h2>
         <p>Bij een dealer of grote garage spreekt u vaak eerst een receptie of serviceadviseur, en de monteur ziet u zelden. Bij ons regelt u alles rechtstreeks met de monteur die ook aan uw auto werkt.</p>
       </div>
-      <ul class="waarom-raster">
+      <ul class="waarom-raster rustig">
 {items}
       </ul>
       <p class="waarom-kortom"><strong>Kortom:</strong> u bespaart tijd, gedoe en geld, zonder in te leveren op kwaliteit.</p>
@@ -642,15 +641,15 @@ def homepage():
     for slug, naam, _t, _d, _h, foto, alt, kort, knop in DIENSTEN:
         if slug == "elektrische-auto":
             continue
-        lijst.append(f"""        <li class="dienst">
-          <img src="img/{foto}.webp" {srcset("", foto, "(max-width: 600px) 100vw, 220px")} alt="{e(alt)}" width="960" height="639" loading="lazy">
-          <div><h3><a href="{slug}/">{e(naam)}</a></h3><p>{kort}</p><a class="meer" href="{slug}/">Meer over {e(naam.lower() if slug != 'apk-keuring' else 'de APK')}</a></div>
-          <a class="plan" href="contact/" data-afspraak data-dienst="{e(DIENST_NAAR_KEUZE.get(naam, "Onderhoudsbeurt"))}">{knop} <span aria-hidden="true">→</span></a>
+        lijst.append(f"""        <li>
+          <a class="dienst-foto" href="{slug}/" tabindex="-1" aria-hidden="true"><img src="img/{foto}.webp" {srcset("", foto, "(max-width: 600px) 100vw, 380px")} alt="" width="960" height="639" loading="lazy"></a>
+          <h3><a href="{slug}/">{e(naam)}</a></h3>
+          <p>{kort}</p>
         </li>""")
-    lijst.append(f"""        <li class="dienst">
-          <img src="img/hero-home.webp" {srcset("", "hero-home", "(max-width: 600px) 100vw, 220px")} alt="Auto op de brug voor een aankoopkeuring" width="960" height="639" loading="lazy">
-          <div><h3><a href="aankoopkeuring/">Aankoopkeuring</a></h3><p>Een tweedehands auto vóór de koop onafhankelijk laten nakijken, met een eerlijk advies van de monteur.</p><a class="meer" href="aankoopkeuring/">Meer over de aankoopkeuring</a></div>
-          <a class="plan" href="contact/" data-afspraak data-dienst="Overig" data-omschrijving="Aankoopkeuring">Plan aankoopkeuring <span aria-hidden="true">→</span></a>
+    lijst.append(f"""        <li>
+          <a class="dienst-foto" href="aankoopkeuring/" tabindex="-1" aria-hidden="true"><img src="img/hero-home.webp" {srcset("", "hero-home", "(max-width: 600px) 100vw, 380px")} alt="" width="960" height="639" loading="lazy"></a>
+          <h3><a href="aankoopkeuring/">Aankoopkeuring</a></h3>
+          <p>Een tweedehands auto vóór de koop onafhankelijk laten nakijken, met een eerlijk advies van de monteur.</p>
         </li>""")
     diensten = "\n".join(lijst)
     main = f"""  <section class="hero" id="afspraak" aria-labelledby="hero-titel">
@@ -708,10 +707,10 @@ def homepage():
         <h2 class="groot" id="diensten-titel">Professioneel onderhoud en reparaties</h2>
         <p>Autoservice Barneveld is een moderne, universele garage met professionele apparatuur, duidelijke communicatie en heldere tarieven.</p>
       </div>
-      <ul class="diensten">
+      <ul class="diensten-rustig">
 {diensten}
       </ul>
-      <p class="ev">{I_BLIKSEM.format(s=24)}<span>Ook een elektrische auto heeft onderhoud nodig. Wij verzorgen het reguliere onderhoud, banden, airco en APK van elektrische auto's van alle merken. <a href="elektrische-auto/">Meer over elektrische auto's</a></span></p>
+      <p class="ev-rustig">Elektrisch of hybride? Ook dan bent u welkom voor onderhoud, banden, airco en APK. <a href="elektrische-auto/">Meer over elektrische auto's</a></p>
     </div>
   </section>
 
@@ -724,20 +723,11 @@ def homepage():
         <span class="label">Over ons</span>
         <h2 class="groot" id="over-titel">Kwaliteit en service staan voorop</h2>
         <p>Bij Autoservice Barneveld draait alles om vakmanschap, transparantie en persoonlijk contact. Als zelfstandige monteur werk ik rechtstreeks met mijn klanten samen, zonder tussenpersonen. Zo weet u altijd precies wie er aan uw auto werkt. De werkplaats is uitgerust met de nieuwste apparatuur, voor regulier onderhoud én complexe diagnoses.</p>
-        <ol class="stappen" aria-label="Zo werkt het">
-          <li><strong>U plant een afspraak</strong><p>Online met uw kenteken via WhatsApp, of telefonisch.</p></li>
-          <li><strong>U bepaalt wanneer we overleggen</strong><p>Geef bij uw afspraak aan tot welk bedrag we mogen doorwerken. Wordt het duurder, dan nemen we eerst contact met u op.</p></li>
-          <li><strong>Op de hoogte via WhatsApp</strong><p>Iets onverwachts? Dan hoort u het direct, met foto's, korte filmpjes of een duidelijke toelichting.</p></li>
-          <li><strong>U blijft mobiel</strong><p>Met een leenauto of leenfiets.</p></li>
-        </ol>
+        <p>U bepaalt zelf tot welk bedrag we mogen doorwerken. Komt er iets onverwachts aan het licht, dan hoort u het direct via WhatsApp, met foto's of een korte uitleg. En u blijft mobiel met een <a href="vervangend-vervoer/">leenauto of leenfiets</a>.</p>
         <a class="verder" href="over-ons/">Meer over ons <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
-
-{vervoer_sectie("")}
-
-{handig_sectie()}
 
 {review_sectie()}
 
