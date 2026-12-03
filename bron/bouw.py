@@ -743,9 +743,9 @@ def vervoer_sectie(r, titel_h="h2", link=True):
         </article>
         <article class="optie">
           <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5h8v2"/></g></svg></span>
-          <small>Voor zakelijke klanten</small>
+          <small>Vooral handig voor zakelijke klanten</small>
           <h3>Volkswagen Caddy</h3>
-          <p>Praktisch en ruim, ideaal voor ondernemers die hun werk niet kunnen onderbreken.</p>
+          <p>Praktisch en ruim, ideaal voor ondernemers die hun werk niet kunnen onderbreken. Iedereen mag hem lenen.</p>
         </article>
         <div class="optie foto"><img src="{r}img/hero-vervangend-vervoer.webp" {srcset(r, "hero-vervangend-vervoer", "(max-width: 1060px) 100vw, 400px")} alt="Leenauto van Autoservice Barneveld in de werkplaats" width="1848" height="1232" loading="lazy"></div>
       </div>
@@ -945,7 +945,7 @@ def vervangend_vervoer():
     <div class="wrap artikel">
       <div class="tekst">
         <h2>Voor particulieren en zakelijke klanten</h2>
-        <p>Particulieren rijden in onze elektrische Renault 5. Zakelijke klanten kunnen de Volkswagen Caddy gebruiken, zodat het werk gewoon door kan gaan.</p>
+        <p>Particulieren rijden in onze elektrische Renault 5. De Volkswagen Caddy is vooral handig voor zakelijke klanten, zodat het werk gewoon door kan gaan. Iedereen mag hem lenen.</p>
         <p>Of u nu particulier bent of zakelijke klant, wij zorgen dat u mobiel blijft. Geef bij het plannen van uw afspraak aan welke optie u wilt gebruiken.</p>
       </div>
       {zijkaart(r)}
@@ -2056,7 +2056,7 @@ def sitemap_en_llms():
 - Btw: {BTW}
 - Werkgebied: Barneveld, Voorthuizen, Kootwijkerbroek, Terschuur, Zwartebroek, Garderen, Stroe, De Glind, Lunteren
 - Uitlijnen: onderdeel van de bandenservice
-- Vervangend vervoer: elektrische Renault 5 (particulier), VW Caddy (zakelijk), leenfiets; wachtruimte met koffie en wifi; station op vijf minuten lopen
+- Vervangend vervoer: elektrische Renault 5 (particulier), VW Caddy (voor iedereen, vooral handig voor zakelijke klanten), leenfiets; wachtruimte met koffie en wifi; station op vijf minuten lopen
 
 ## Diensten
 
