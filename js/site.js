@@ -550,7 +550,7 @@
     window.addEventListener('load', function () { open({}); });
   }
 
-  // Stap 1 op de homepage: kenteken + dienst, daarna het venster
+  // Stap 1 op de homepage: kenteken, daarna het venster (diensten kiest u daar)
   var snel = document.getElementById('afspraak-snel');
   if (snel) {
     snel.addEventListener('submit', function (e) {

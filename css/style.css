@@ -759,3 +759,7 @@ p.banden-uitleg.banden-let-op { padding: 10px 12px; border-radius: 6px; backgrou
   .diensten-rustig h3 { font-size: 17px; margin-bottom: 2px; }
   .diensten-rustig p { font-size: 14px; }
 }
+.hero-apk { display: inline-block; margin-top: 22px; color: var(--wit); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: #ffffff66; text-underline-offset: 4px; }
+.hero-apk:hover { text-decoration-color: var(--wit); }
+.kop-bel { display: none; width: 46px; height: 44px; border: 1px solid var(--grijs-40); border-radius: 6px; color: var(--blauw); place-items: center; }
+@media (max-width: 600px) { .kop-bel { display: grid; margin-left: auto; } .kop-bel + .menu-knop { margin-left: 0; } }

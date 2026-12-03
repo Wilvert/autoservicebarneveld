@@ -262,13 +262,6 @@ def kop(r, actief):
                         for _kop, _sub, lijst in HANDIG for slug, n, _u in lijst)
     return f"""<a class="naar-inhoud" href="#inhoud">Direct naar de inhoud</a>
 
-<div class="topbalk">
-  <div class="wrap">
-    <span class="links">{TIJDEN_KORT} · za en zo gesloten</span>
-    <span class="rechts"><a href="{TEL_LINK}">{TEL}</a><a href="{WA_LINK}">WhatsApp</a><a class="mail" href="mailto:{MAIL}">{MAIL}</a></span>
-  </div>
-</div>
-
 <header class="kop">
   <div class="wrap">
     <a class="kop-logo" href="{home}"><img src="{r}img/logo.svg" alt="Autoservice Barneveld" width="136" height="56"></a>
@@ -282,8 +275,8 @@ def kop(r, actief):
           <li class="alles"><a href="{r}handig/">Alles bij elkaar</a></li>
       </ul>
     </details>
-    <a class="apk-knop" href="{r}kentekencheck/"{' aria-current="page"' if actief == "kentekencheck" else ""}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M8.5 14l2.5 2.5 4.5-5"/></g></svg>APK-check</a>
     <a class="knop blauw" href="{r}contact/" data-afspraak>Plan afspraak</a>
+    <a class="kop-bel" href="{TEL_LINK}" aria-label="Bel {TEL}">{I_TEL.format(s=20)}</a>
     <button class="menu-knop" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu openen">
       <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2.2"/></svg>
     </button>
@@ -657,14 +650,15 @@ def homepage():
     <div class="wrap">
       <div class="hero-tekst">
         <h1 id="hero-titel">Vakkundig onderhoud voor uw auto in Barneveld</h1>
-        <p>Onderhoud, reparatie, APK, diagnose, banden, uitlijnen en airco. Vul uw kenteken in, kies een dienst en verstuur uw aanvraag via WhatsApp.</p>
+        <p>Onderhoud, reparatie, APK, diagnose, banden, uitlijnen en airco. Voor alle merken, ook elektrisch.</p>
         <a class="hero-bel" href="{TEL_LINK}"><span aria-hidden="true">{I_TEL.format(s=20)}</span>Liever bellen? {TEL}</a>
         <p class="hero-bel-noot">Geen keuzemenu, geen wachtmuziek en geen receptie: u heeft meteen de monteur zelf aan de lijn.</p>
+        <a class="hero-apk" href="kentekencheck/">Wanneer moet uw auto APK? Doe de gratis kentekencheck <span aria-hidden="true">→</span></a>
       </div>
 
       <form class="afspraak" id="afspraak-snel" action="contact/" method="get" aria-labelledby="afspraak-titel">
         <h2 id="afspraak-titel">Plan uw afspraak</h2>
-        <p>In twee stappen geregeld via WhatsApp.</p>
+        <p>Vul uw kenteken in. In de volgende stap kiest u de werkzaamheden en een datum.</p>
         <div class="veld kenteken-blok">
           <label for="kenteken">Kenteken</label>
           {kenteken_veld("kenteken", verplicht=False)}
@@ -677,12 +671,6 @@ def homepage():
           </div>
           <button type="button" class="link-klein kenteken-bekend">Toch kenteken invullen</button>
         </div>
-        <fieldset class="veld diensten-keuze">
-          <legend>Wat mogen we voor u doen? <small>Meerdere mogelijk</small></legend>
-          <div class="diensten-raster">
-{diensten_vinkjes()}
-          </div>
-        </fieldset>
         <button class="knop oranje" type="submit">Plan afspraak
           {I_PIJL}
         </button>
