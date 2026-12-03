@@ -438,6 +438,13 @@ svg.blad { display: inline-block; flex: none; margin-top: 0; color: #2f9e5f; ver
 .vragen details[open] summary::after { content: "–"; }
 .vragen .vraag p { margin: 0 0 18px; }
 .voet-sub { margin-top: 22px; }
+.voet-social { list-style: none; padding: 0; margin: 0; display: flex !important; gap: 10px; flex-wrap: wrap; }
+.voet-social a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #ffffff40; border-radius: 50%; color: var(--wit); }
+.voet-social a:hover { background: #ffffff1a; text-decoration: none; }
+.voet-review { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 9px 14px; border: 1px solid #ffffff40; border-radius: 8px; font-weight: 600; }
+.voet-review:hover { background: #ffffff1a; text-decoration: none !important; }
+.voet-review svg { width: 16px; height: 16px; }
+
 .vertrouwen strong a { color: inherit; text-decoration: none; }
 .vertrouwen strong a:hover { text-decoration: underline; }
 .label-optioneel { margin-left: 4px; font-size: 12px; font-weight: 500; color: var(--grijs-80); }

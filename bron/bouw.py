@@ -43,6 +43,15 @@ CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inlin
        "base-uri 'self'; object-src 'none'")
 
 # ------------------------------------------------------------------ iconen
+
+# Kleine iconen voor de profielen in de voet (zelfde volgorde/namen als PROFIELEN)
+_SV = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">{}</svg>'
+SOCIAL_ICOON = {
+    "Google": _SV.format('<path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/>'),
+    "Facebook": _SV.format('<path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/>'),
+    "Instagram": _SV.format('<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>'),
+    "LinkedIn": _SV.format('<path fill="currentColor" d="M4 9h4v12H4zM6 3a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 6 3zm4 6h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/>'),
+}
 I_TEL = '<svg width="{s}" height="{s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'
 I_MAIL = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>'
 I_PIN = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/></svg>'
@@ -435,13 +444,16 @@ def venster(r):
 def voet(r):
     home = r or "./"
     diensten = "".join(f'<li><a href="{r}{d[0]}/">{e(d[1])}</a></li>' for d in DIENSTEN)
-    profielen = " · ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in PROFIELEN)
+    social = "".join(f'<li><a href="{u}" rel="noopener" aria-label="{n}" title="{n}">{SOCIAL_ICOON[n]}</a></li>' for n, u in PROFIELEN)
     return f"""<footer class="voet">
   <div class="wrap">
     <div>
       <a href="{home}"><img class="logo" src="{r}img/logo-wit.svg" alt="Autoservice Barneveld" width="160" height="66"></a>
       <p>Universele garage in Barneveld voor onderhoud, reparatie, APK, diagnose, banden, uitlijnen en airco. Alle merken, ook elektrisch.</p>
       <img class="rdw" src="{r}img/rdw-erkend.webp" alt="RDW erkend" width="132" height="77" loading="lazy">
+      <h2 class="voet-sub">Volg ons</h2>
+      <ul class="voet-social">{social}</ul>
+      <a class="voet-review" href="{REVIEW_LINK}" rel="noopener">{I_STER}<span>Schrijf een Google-review</span></a>
     </div>
     <div>
       <h2>Adres en tijden</h2>
@@ -459,7 +471,7 @@ def voet(r):
       <h2 class="voet-sub">Meer</h2>
       <ul><li><a href="{r}merken/">Alle merken</a></li><li><a href="{r}werkgebied/">Werkgebied</a></li><li><a href="{r}veelgestelde-vragen/">Veelgestelde vragen</a></li></ul>
     </div>
-    <p class="onder">© 2026 Autoservice Barneveld · KvK {KVK} · btw {BTW} · <a href="{r}privacy/">Privacyverklaring</a> · Volg ons: {profielen}</p>
+    <p class="onder">© 2026 Autoservice Barneveld · KvK {KVK} · btw {BTW} · <a href="{r}privacy/">Privacyverklaring</a></p>
   </div>
 </footer>"""
 
