@@ -618,8 +618,9 @@
     '2026-12': [2]       // december: dinsdag
   };
   var GEBLOKKEERDE_DATA = [
-    // Kerstvakantie: dicht van 25 december 2026 t/m 3 januari 2027
-    '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'
+    // Kerstvakantie: dicht van 25 december 2026 t/m 10 januari 2027
+    '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31',
+    '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'
   ];
   var MAANDEN_VOORUIT = 4;
 
