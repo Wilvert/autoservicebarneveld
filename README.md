@@ -23,15 +23,13 @@ bedrijfsgegevens voor Google (schema.org JSON-LD) staan in `bron/bedrijf.json`.
 index.html                 Home (afspraakblok, diensten, waarom, over ons, vervoer, zelf checken, reviews, contact)
 merken/, werkgebied/, veelgestelde-vragen/   Vindbaarheid: merken, plaatsen, FAQ (met FAQ-schema)
 apk-keuring/ ...           Zes dienstpagina's (met eigen vragen + Service/FAQ-schema)
-aankoopkeuring/            Dienst aankoopkeuring (met voorbehoud in kleine letters)
+aankoopkeuring/            Vervallen dienst; stuurt door naar checklist-tweedehands-auto/
 kentekencheck/             Eén kentekencheck op de open data van de RDW: APK, overzicht, gegevens, APK-historie
 apk-check/, occasion-check/, terugroepactie-check/, trekgewicht-check/
                            Oude adressen; sturen door naar kentekencheck/ (doorsturen() in bouw.py)
 checklist-tweedehands-auto/  Checklist occasion kopen; tekst in CHECKLIST e.a. in bouw.py
 downloads/checklist-tweedehands-auto.pdf
                            Dezelfde checklist als PDF (stijl briefpapier): na bouw.py draaien `python3 bron/maak_pdf.py`
-downloads/voorbereiding-aankoopkeuring.pdf
-                           Korte lijst voor wie een aankoopkeuring plant (VOORBEREIDING in bouw.py; planner)
 winterbanden/, bandencheck/, onderhoudswijzer/, dashboardlampjes/
                            Overige checks en uitleg (weer via Open-Meteo; bandencheck = uitleg met illustraties)
 hulp/                      "Wat is er met mijn auto?" + acht klachtpagina's (KLACHTEN in bouw.py)

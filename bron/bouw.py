@@ -95,7 +95,7 @@ DIENSTEN = [
      "Plan onderhoud"),
 ]
 # Keuzes in de planner (meerdere mogelijk). Reparatie en Overig vragen om een korte omschrijving.
-DIENST_OPTIES = ["Onderhoudsbeurt", "APK", "Diagnose", "Aircoservice", "Bandenservice", "Uitlijnen", "Aankoopkeuring", "Reparatie", "Overig"]
+DIENST_OPTIES = ["Onderhoudsbeurt", "APK", "Diagnose", "Aircoservice", "Bandenservice", "Uitlijnen", "Reparatie", "Overig"]
 # Welke plannerkeuze vooraf aangevinkt wordt vanaf een dienstpagina
 DIENST_NAAR_KEUZE = {"Onderhoud & reparatie": "Onderhoudsbeurt", "APK-keuring": "APK", "Diagnose": "Diagnose",
                      "Bandenservice & uitlijnen": "Bandenservice", "Aircoservice": "Aircoservice",
@@ -333,7 +333,6 @@ def venster(r):
 {diensten_vinkjes()}
           </div>
         </fieldset>
-        <p class="checklist-tip" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></g></svg><span><strong>Voorbereiding op uw aankoopkeuring</strong> Wat u vooraf regelt en welke papieren u meeneemt. Het technische deel doen wij. <a href="{r}downloads/voorbereiding-aankoopkeuring.pdf" download>Download de lijst (PDF)</a></span></p>
         <div class="veld omschrijving">
           <label for="v-omschrijving"><span class="omschrijving-label">Opmerking</span> <small class="label-optioneel">optioneel</small></label>
           <textarea class="invoer" id="v-omschrijving" name="omschrijving" rows="2" maxlength="300" placeholder="Bijv. wanneer u de auto kunt brengen of iets wat we moeten weten"></textarea>
@@ -421,14 +420,12 @@ def venster(r):
       <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></g></svg>
       <h2>Bijna klaar</h2>
       <p class="uitleg">WhatsApp is geopend met uw aanvraag. Druk daar op <strong>verzenden</strong>, dan nemen wij zo snel mogelijk contact op om de afspraak vast te leggen.</p>
-      <p class="checklist-klaar" hidden><a class="knop oranje" href="{r}downloads/voorbereiding-aankoopkeuring.pdf" download>Download uw voorbereiding (PDF)</a><small>Neem de onderhoudspapieren mee naar de aankoopkeuring.</small></p>
       <p class="klein">Opent WhatsApp niet? <a class="wa-opnieuw" href="{WA_LINK}">Probeer het opnieuw</a> of bel <a href="{TEL_LINK}">{TEL}</a>.</p>
     </div>
     <div class="venster-klaar venster-klaar-mail" hidden>
       <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></g></svg>
       <h2>Aanvraag verstuurd</h2>
       <p class="uitleg">Uw aanvraag is per e-mail bij ons binnengekomen. Wij nemen zo snel mogelijk contact op om de afspraak vast te leggen.</p>
-      <p class="checklist-klaar" hidden><a class="knop oranje" href="{r}downloads/voorbereiding-aankoopkeuring.pdf" download>Download uw voorbereiding (PDF)</a><small>Neem de onderhoudspapieren mee naar de aankoopkeuring.</small></p>
       <p class="klein">Haast? Bel <a href="{TEL_LINK}">{TEL}</a>.</p>
     </div>
   </div>
@@ -458,7 +455,7 @@ def voet(r):
     </div>
     <div>
       <h2>Diensten</h2>
-      <ul>{diensten}<li><a href="{r}aankoopkeuring/">Aankoopkeuring</a></li><li><a href="{r}vervangend-vervoer/">Vervangend vervoer</a></li></ul>
+      <ul>{diensten}<li><a href="{r}vervangend-vervoer/">Vervangend vervoer</a></li></ul>
       <h2 class="voet-sub">Meer</h2>
       <ul><li><a href="{r}merken/">Alle merken</a></li><li><a href="{r}werkgebied/">Werkgebied</a></li><li><a href="{r}veelgestelde-vragen/">Veelgestelde vragen</a></li></ul>
     </div>
@@ -638,11 +635,6 @@ def homepage():
           <a class="dienst-foto" href="{slug}/" tabindex="-1" aria-hidden="true"><img src="img/{foto}.webp" {srcset("", foto, "(max-width: 600px) 100vw, 380px")} alt="" width="960" height="639" loading="lazy"></a>
           <h3><a href="{slug}/">{e(naam)}</a></h3>
           <p>{kort}</p>
-        </li>""")
-    lijst.append(f"""        <li>
-          <a class="dienst-foto" href="aankoopkeuring/" tabindex="-1" aria-hidden="true"><img src="img/hero-home.webp" {srcset("", "hero-home", "(max-width: 600px) 100vw, 380px")} alt="" width="960" height="639" loading="lazy"></a>
-          <h3><a href="aankoopkeuring/">Aankoopkeuring</a></h3>
-          <p>Een tweedehands auto vóór de koop onafhankelijk laten nakijken, met een eerlijk advies van de monteur.</p>
         </li>""")
     diensten = "\n".join(lijst)
     main = f"""  <section class="hero" id="afspraak" aria-labelledby="hero-titel">
@@ -871,7 +863,7 @@ def dienstpagina(d):
     slug, naam, title, desc, h1, foto, _alt, kort, _knop = d
     r = "../"
     andere = "\n".join(f'          <li><a href="{r}{s}/">{e(n)}</a></li>'
-                       for s, n, *_ in DIENSTEN if s != slug) + f'\n          <li><a href="{r}aankoopkeuring/">Aankoopkeuring</a></li>'
+                       for s, n, *_ in DIENSTEN if s != slug)
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": naam, "serviceType": naam, "description": desc, "url": f"{SITE}/{slug}/",
          "areaServed": "Barneveld en omgeving",
@@ -1060,8 +1052,6 @@ VRAGEN = [
      "Dat ziet u direct met onze gratis <a href=\"{r}kentekencheck/\">kentekencheck</a>: vul uw kenteken in en u ziet de vervaldatum uit de gegevens van de RDW. U kunt de keuring tot twee maanden vóór die datum laten doen zonder dat u er tijd mee verliest."),
     ("Er brandt een lampje op mijn dashboard. Kan ik doorrijden?",
      "Dat hangt af van de kleur. Bij rood is direct actie nodig, bij oranje laat u de auto binnenkort nakijken. Per lampje leest u het in onze uitleg over <a href=\"{r}dashboardlampjes/\">dashboardlampjes</a>. Twijfelt u, bel ons dan even: {tel}."),
-    ("Doen jullie ook aankoopkeuringen?",
-     "Ja. Wij kijken een tweedehands auto vóór de koop onafhankelijk na en vertellen u eerlijk wat we zien. Lees meer over de <a href=\"{r}aankoopkeuring/\">aankoopkeuring</a>. Zelf eerst kijken? Gebruik de <a href=\"{r}kentekencheck/\">kentekencheck</a> en onze gratis <a href=\"{r}checklist-tweedehands-auto/\">checklist tweedehands auto kopen</a>."),
     ("Hoe weet ik wat het gaat kosten?",
      "U geeft bij het plannen van uw afspraak aan tot welk bedrag we mogen doorwerken. Wordt het duurder, of komen we iets onverwachts tegen, dan overleggen we eerst met u, meestal via WhatsApp met een foto of korte toelichting."),
     ("Kan ik wachten terwijl mijn auto wordt gemaakt?",
@@ -1176,7 +1166,7 @@ KENTEKEN_VRAGEN = [
     ("Wat betekent het tellerstandoordeel?",
      "De RDW verzamelt kilometerstanden bij onder meer onderhoud en APK. Is de reeks logisch, dan staat er ‘Logisch’. Staat er ‘Onlogisch’ of ‘Geen oordeel’, vraag de verkoper dan om uitleg en om onderhoudsfacturen."),
     ("Zegt de kentekencheck alles over de staat van een auto?",
-     "Nee. U ziet wat er officieel geregistreerd is. Roest, lekkages, slijtage en storingen ziet u alleen als iemand de auto echt bekijkt. Gebruik daarvoor onze <a href=\"{r}checklist-tweedehands-auto/\">checklist</a> of laat een <a href=\"{r}aankoopkeuring/\">aankoopkeuring</a> doen."),
+     "Nee. U ziet wat er officieel geregistreerd is. Roest, lekkages, slijtage en storingen ziet u alleen als iemand de auto echt bekijkt. Gebruik daarom bij de bezichtiging onze <a href=\"{r}checklist-tweedehands-auto/\">checklist</a>."),
     ("Kost een terugroepactie geld?",
      "Nee, een terugroepactie wordt in de regel kosteloos uitgevoerd door een dealer van het merk. Ook als u de auto tweedehands heeft gekocht: de actie hoort bij de auto, niet bij de eigenaar."),
     ("Wat is het verschil tussen geremd en ongeremd trekgewicht?",
@@ -1226,7 +1216,7 @@ def rdw_tool(r, knop="Check kenteken"):
             </div>
           </div>
           <div class="apk-extra"></div>
-          <p class="apk-koop">Wilt u deze auto kopen? Neem onze gratis <a href="{r}checklist-tweedehands-auto/">checklist</a> mee, of <a href="{r}aankoopkeuring/" data-afspraak data-dienst="Aankoopkeuring" data-kenteken-van="#kt-alles">plan een aankoopkeuring</a>.</p>
+          <p class="apk-koop">Wilt u deze auto kopen? Neem onze gratis <a href="{r}checklist-tweedehands-auto/">checklist</a> mee naar de bezichtiging.</p>
           <p class="apk-bron">Bron: openbare voertuiggegevens van de RDW. Aan deze gegevens kunnen geen rechten worden ontleend.</p>
         </div>"""
 
@@ -1299,7 +1289,7 @@ def kentekencheck():
         <p>U mag uw auto tot twee maanden vóór de vervaldatum laten keuren. De nieuwe vervaldatum wordt dan gerekend vanaf de oude, dus u verliest er geen dag mee. Verloopt uw APK bijvoorbeeld op 15 juni, dan kunt u vanaf 15 april keuren. Met één klik zet u een herinnering in uw agenda. Autoservice Barneveld is door de RDW erkend en keurt alle merken, ook elektrische auto's. Lees meer over onze <a href="{r}apk-keuring/">APK-keuring</a>.</p>
 
         <h2 id="historie">Occasion-check: APK-historie en tellerstand</h2>
-        <p>Een tweedehands auto op het oog? De check laat zien welke gebreken en adviespunten keurmeesters eerder hebben gemeld, of de tellerstand logisch is en of de auto uit het buitenland komt. Zo weet u vóór de bezichtiging al waar u op moet letten. Neem ook onze gratis <a href="{r}checklist-tweedehands-auto/">checklist tweedehands auto kopen</a> mee, en laat de auto bij twijfel nakijken met een <a href="{r}aankoopkeuring/">aankoopkeuring</a>.</p>
+        <p>Een tweedehands auto op het oog? De check laat zien welke gebreken en adviespunten keurmeesters eerder hebben gemeld, of de tellerstand logisch is en of de auto uit het buitenland komt. Zo weet u vóór de bezichtiging al waar u op moet letten. Neem ook onze gratis <a href="{r}checklist-tweedehands-auto/">checklist tweedehands auto kopen</a> mee naar de bezichtiging.</p>
 
         <h2 id="terugroepactie">Terugroepactie-check</h2>
         <p>Ontdekt een fabrikant een fout aan een type auto, bijvoorbeeld aan de remmen, de airbags of de software, dan roept hij die auto's terug. Dat wordt meestal gratis verholpen door een merkdealer. Staat er voor uw auto een actie open en heeft u geen brief gehad? Bel of app ons gerust, dan zoeken we het samen uit. Uw gewone onderhoud en APK kunt u gewoon bij ons blijven doen.</p>
@@ -1321,66 +1311,16 @@ def doorsturen(slug, doel, anker=""):
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>Kentekencheck | Autoservice Barneveld</title>
+<title>Autoservice Barneveld</title>
 <link rel="canonical" href="{SITE}/{doel}">
 <meta http-equiv="refresh" content="0; url=../{doel}{anker}">
 <script>location.replace('../{doel}' + location.search + '{anker}');</script>
 </head>
 <body>
-<p>Deze check is verhuisd naar de <a href="../{doel}{anker}">kentekencheck</a>.</p>
+<p>Deze pagina is verhuisd: <a href="../{doel}{anker}">ga verder</a>.</p>
 </body>
 </html>
 """)
-
-
-AANKOOP_VRAGEN = [
-    ("Moet de verkoper meewerken?",
-     "Ja, de auto moet bij ons langs kunnen komen. Vraag de verkoper of u de auto even mag laten nakijken. Een eerlijke verkoper vindt dat meestal geen probleem; u kunt ook samen komen."),
-    ("Wat moet ik meenemen?",
-     "Alle onderhoudspapieren die er zijn: het onderhoudsboekje, facturen en eerdere APK-rapporten, plus beide sleutels en de advertentie. Alles staat op onze <a href=\"{r}checklist-tweedehands-auto/\">checklist</a>."),
-    ("Wat kost een aankoopkeuring?",
-     "Bel of app ons even, dan hoort u vooraf wat het kost."),
-    ("Krijg ik garantie op de auto na een aankoopkeuring?",
-     "Nee. Een aankoopkeuring is een momentopname en een advies op basis van wat we op dat moment kunnen zien en uitlezen. Het is geen garantie dat de auto vrij is van gebreken."),
-]
-
-
-def aankoopkeuring():
-    inhoud = """        <p>Een tweedehands auto op het oog? Laat hem even door ons nakijken voordat u tekent. Een frisse blik van een monteur voorkomt dure verrassingen achteraf, en u staat sterker als u over de prijs praat.</p>
-
-        <h2>Onafhankelijk</h2>
-        <p>Autoservice Barneveld is een onafhankelijke garage. We verkopen zelf geen auto's en zijn niet verbonden aan een merk of verkoper. We hebben dus geen enkel belang bij de koop: u hoort gewoon wat we zien.</p>
-
-        <h2>Wat we bekijken</h2>
-        <ul class="lijst-vink">
-          <li>Onderkant en carrosserie op de brug: roest, schade en lekkages</li>
-          <li>Remmen, banden, ophanging en uitlaat</li>
-          <li>Motor, koppeling of automaat, en vloeistoffen</li>
-          <li>Uitlezen van de elektronica op opgeslagen storingen</li>
-          <li>Verlichting, airco en de belangrijkste elektrische functies</li>
-          <li>Een korte proefrit</li>
-          <li>De openbare RDW-gegevens, zoals APK, tellerstand en terugroepacties</li>
-        </ul>
-
-        <h2>Neem de papieren mee</h2>
-        <p>Hoe meer we weten, hoe beter ons advies. Neem alle onderhoudspapieren mee die er zijn: het onderhoudsboekje, facturen van onderhoud en reparaties en eerdere APK-rapporten. Zeker de factuur van de <a href="{r}distributieriem/">distributieriem</a> is goud waard.</p>
-        <p class="checklist-blok"><a href="{r}downloads/voorbereiding-aankoopkeuring.pdf" download><strong>Voorbereiding op uw aankoopkeuring (PDF)</strong><span>Wat u vooraf regelt, zoals uw bank en de papieren. Het technische deel doen wij.</span></a></p>
-
-        <h2>Twijfel over een importauto?</h2>
-        <p>Komt de auto uit het buitenland en is de geschiedenis niet helemaal duidelijk? Dan vragen we bij de aankoopkeuring een uitgebreid historierapport aan van Carfax of carVertical. Daarin staan onder meer eerder geregistreerde kilometerstanden en gemelde schades, ook uit het buitenland.</p>
-
-        <h2>Eerlijk advies</h2>
-        <p>Na afloop hoort u van ons wat er goed is, wat binnenkort aandacht nodig heeft en wat dat ongeveer kost. Geen verkooppraatje, gewoon een eerlijk verhaal van de monteur zelf. Elektrisch of hybride? Ook dan kijken we graag met u mee.</p>
-
-        <h2>Eerst zelf even checken</h2>
-        <p>Met onze gratis <a href="{r}kentekencheck/">kentekencheck</a> ziet u vooraf al de APK-historie, gemelde gebreken en het tellerstandoordeel van de auto. Op de <a href="{r}checklist-tweedehands-auto/">checklist</a> staat waar u bij de bezichtiging zelf op let.</p>
-
-        <p class="klein-noot">Een aankoopkeuring is een momentopname en een advies op basis van wat we op dat moment kunnen zien, uitlezen en tijdens de proefrit merken. Er kunnen geen rechten aan worden ontleend. Autoservice Barneveld is niet aansprakelijk voor gebreken die bij de keuring niet zichtbaar waren of later ontstaan of aan het licht komen. Een historierapport van Carfax of carVertical komt van een externe partij; voor de juistheid daarvan zijn wij niet verantwoordelijk.</p>"""
-    tool_pagina("aankoopkeuring", "Aankoopkeuring tweedehands auto Barneveld | Autoservice Barneveld",
-                "Laat uw tweedehands auto vóór de koop onafhankelijk nakijken in Barneveld: op de brug, uitlezen en een proefrit. Met gratis checklist om mee te nemen.",
-                "Aankoopkeuring: eerst laten nakijken, dan kopen", "dienst-onderhoud", "Dienst · alle merken",
-                "Laat een tweedehands auto vóór de koop onafhankelijk nakijken. U hoort eerlijk wat er goed is en wat aandacht nodig heeft.",
-                inhoud, AANKOOP_VRAGEN, None, "Aankoopkeuring", naam="Aankoopkeuring")
 
 
 LAMPJES = [
@@ -1889,24 +1829,13 @@ CHECKLIST = [
     ]),
 ]
 
-MEENEMEN = [
-    "Alle onderhoudspapieren: het onderhoudsboekje, facturen en de digitale onderhoudshistorie (een print of foto is prima)",
-    "Facturen van grote reparaties en van de distributieriem",
-    "Eerdere APK-rapporten",
-    "De kentekencard",
-    "Beide sleutels",
-    "De advertentie (link of schermafbeelding), zodat we kunnen vergelijken wat er beloofd is",
-    "Bij een importauto: de buitenlandse papieren en onderhoudshistorie",
-    "Wat de verkoper heeft verteld over schades of gebreken",
-]
-
 RECHTEN = [
     ("Koopt u bij een autobedrijf?",
      "Dan geldt de wettelijke garantie. De auto moet doen wat u er redelijkerwijs van mag verwachten, gezien de leeftijd, de kilometerstand, de prijs en wat er is beloofd. "
      "Gaat er binnen 12 maanden na aflevering iets mis, dan gaat de wet ervan uit dat het gebrek er al was; het bedrijf moet dan aantonen dat dat niet zo is."),
     ("Koopt u van een particulier?",
      "Dan heeft u minder bescherming. De verkoper mag gebreken die hij kent niet verzwijgen, maar u moet zelf goed onderzoeken wat u koopt. "
-     "Een proefrit en een aankoopkeuring zijn hier extra belangrijk."),
+     "Een goede proefrit is hier extra belangrijk. Neem bij twijfel iemand mee die verstand heeft van auto's."),
 ]
 
 MISVERSTANDEN = [
@@ -1920,8 +1849,6 @@ MISVERSTANDEN = [
      "De APK toetst alleen de minimale eisen op de dag van de keuring. Het is geen onderhoudsbeurt en geen garantie."),
     ("“Tellerstand logisch, dus de kilometers kloppen.”",
      "Het oordeel zegt alleen dat de geregistreerde standen logisch op elkaar volgen. Wat niet geregistreerd is, bijvoorbeeld in het buitenland, ziet de RDW niet altijd."),
-    ("“Na een aankoopkeuring heb ik garantie.”",
-     "Nee. Een aankoopkeuring is een momentopname en een eerlijk advies, geen garantie."),
 ]
 
 TE_MOOI = [
@@ -1935,26 +1862,6 @@ TE_MOOI = [
 
 CHECKLIST_PDF = "downloads/checklist-tweedehands-auto.pdf"
 
-# Korte voorbereiding voor wie een aankoopkeuring bij ons plant (planner en aankoopkeuringpagina).
-VOORBEREIDING = [
-    ("Vooraf regelen", [
-        "Doe de gratis kentekencheck op onze website: APK, terugroepactie en tellerstand.",
-        "Koopt u bij een bedrijf? Zoek het op in het KvK-register en lees een paar reviews.",
-        "Koopt u van een particulier? Vraag of hij de kentekencard en de tenaamstellingscode heeft.",
-        "Spreek met de verkoper af dat de auto bij ons langs mag komen, of kom samen.",
-        "Verhoog op tijd de overboekingslimiet bij uw bank, zodat u direct kunt betalen als u besluit te kopen.",
-        "Regel alvast uw verzekering, zodat die meteen kan ingaan.",
-    ]),
-    ("Neem mee naar de keuring", [
-        "Het onderhoudsboekje of de digitale onderhoudshistorie (een print of foto is prima)",
-        "Facturen van onderhoud en reparaties, zeker van de distributieriem",
-        "Eerdere APK-rapporten",
-        "De kentekencard en beide sleutels",
-        "De advertentie (link of schermafbeelding)",
-        "Bij een importauto: de buitenlandse papieren",
-    ]),
-]
-VOORBEREIDING_PDF = "downloads/voorbereiding-aankoopkeuring.pdf"
 
 
 def checklist_html(r, vinkjes=True):
@@ -1964,9 +1871,6 @@ def checklist_html(r, vinkjes=True):
     delen = []
     for kop, items in CHECKLIST:
         delen.append(f"        <h2>{e(kop)}</h2>\n        {lijst(items)}")
-    delen.append(f"""        <h2>Neem mee naar de aankoopkeuring</h2>
-        <p>Laat u de auto door ons nakijken? Neem dan alles mee wat er is. Hoe meer we weten, hoe beter ons advies.</p>
-        {lijst(MEENEMEN)}""")
     rechten = "\n".join(f"          <div><h3>{e(k)}</h3><p>{e(t)}</p></div>" for k, t in RECHTEN)
     delen.append(f"""        <h2>Waar heeft u recht op?</h2>
         <div class="rechten">
@@ -1993,24 +1897,21 @@ def checklist():
 
 {checklist_html(r)}
 
-        <h2>Laat de auto even nakijken</h2>
-        <p>Twijfelt u, of wilt u gewoon zeker zijn? Breng de auto vóór de koop langs voor een <a href="{{r}}aankoopkeuring/">aankoopkeuring</a>. Autoservice Barneveld is onafhankelijk: we verkopen zelf geen auto's en vertellen u eerlijk wat we zien. Vooraf al iets weten? Gebruik onze gratis <a href="{{r}}kentekencheck/">kentekencheck</a>.</p>"""
+        <p>Vooraf al iets weten over de auto? Gebruik onze gratis <a href="{{r}}kentekencheck/">kentekencheck</a>: APK-datum, gemelde gebreken, tellerstand en terugroepacties.</p>"""
     vragen = [
-        ("Is de checklist gratis?", "Ja. U kunt hem gratis downloaden als PDF of deze pagina printen, ook als u geen aankoopkeuring bij ons laat doen."),
+        ("Is de checklist gratis?", "Ja. U kunt hem gratis downloaden als PDF of deze pagina printen."),
         ("Heb ik garantie als ik een occasion bij een autobedrijf koop?",
          "Ja, de wettelijke garantie. De auto moet doen wat u er redelijkerwijs van mag verwachten. De eerste 12 maanden na aflevering hoeft u niet te bewijzen dat een gebrek er al was."),
         ("Heb ik bedenktijd bij het kopen van een auto?",
          "Alleen als u bij een bedrijf online of op afstand koopt. Koopt u in de showroom of van een particulier, dan is er geen bedenktijd."),
         ("Hoe betaal ik een tweedehands auto veilig?",
          "Betaal pas bij de overdracht, via de bank en naar een rekening op naam van de verkoper. Let op de naamcontrole van uw bank en verhoog uw overboekingslimiet een paar dagen van tevoren."),
-        ("Wat neem ik mee naar de aankoopkeuring?",
-         "Alle onderhoudspapieren, facturen, eerdere APK-rapporten, de kentekencard, beide sleutels en de advertentie."),
     ]
     tool_pagina("checklist-tweedehands-auto", "Checklist tweedehands auto kopen (gratis PDF) | Autoservice Barneveld",
                 "Gratis checklist voor het kopen van een tweedehands auto: bezichtiging, proefrit, papieren, veilig betalen via de bank en waar u recht op heeft. Ook als PDF.",
                 "Checklist tweedehands auto kopen", "dienst-onderhoud", "Gratis checklist",
-                "Waar u op let bij de bezichtiging en proefrit, wat u meeneemt en waar u recht op heeft. Gratis als PDF.",
-                inhoud, vragen, None, "Aankoopkeuring", naam="Checklist tweedehands auto kopen")
+                "Waar u op let bij de bezichtiging en proefrit, hoe u veilig betaalt en waar u recht op heeft. Gratis als PDF.",
+                inhoud, vragen, None, "Onderhoudsbeurt", naam="Checklist tweedehands auto kopen")
 
 
 HANDIG = [
@@ -2081,7 +1982,7 @@ def distributieriem():
         <p>Meestal vervangen we de complete distributieset: de riem, de spanrol en de geleiderollen. Wordt de waterpomp door de distributieriem aangedreven, dan is het verstandig die meteen mee te vervangen, omdat hij dan toch al bereikbaar is.</p>
 
         <h2>Weet u niet wanneer hij voor het laatst is vervangen?</h2>
-        <p>Bij een tweedehands auto is dat vaak onduidelijk. Vraag naar de facturen, of laat het ons nakijken. Bij twijfel is preventief vervangen veel goedkoper dan een motor herstellen. Ook handig bij een <a href="{r}aankoopkeuring/">aankoopkeuring</a>.</p>"""
+        <p>Bij een tweedehands auto is dat vaak onduidelijk. Vraag naar de facturen, of laat het ons nakijken. Bij twijfel is preventief vervangen veel goedkoper dan een motor herstellen.</p>"""
     vragen = [
         ("Wat gebeurt er als de distributieriem breekt?",
          "De motor valt direct stil. Bij veel motoren raken de kleppen en zuigers elkaar dan, wat tot zware en dure motorschade leidt."),
@@ -2133,7 +2034,7 @@ def accu():
 
 
 def sitemap_en_llms():
-    paden = ["", *[d[0] + "/" for d in DIENSTEN], "aankoopkeuring/", "kentekencheck/", "checklist-tweedehands-auto/",
+    paden = ["", *[d[0] + "/" for d in DIENSTEN], "kentekencheck/", "checklist-tweedehands-auto/",
              "winterbanden/", "bandencheck/", "onderhoudswijzer/", "dashboardlampjes/", "distributieriem/", "accu/", "hulp/", *[f"hulp/{k[0]}/" for k in KLACHTEN],
              "handig/", "vervangend-vervoer/", "merken/", "werkgebied/", "veelgestelde-vragen/", "over-ons/", "contact/", "privacy/"]
     schrijf("sitemap.xml",
@@ -2163,12 +2064,11 @@ def sitemap_en_llms():
 
 ## Meer
 
-- [Aankoopkeuring]({SITE}/aankoopkeuring/): tweedehands auto vóór de koop onafhankelijk laten nakijken; bij importauto\'s met twijfel ook een historierapport van Carfax of carVertical.
 
 ## Gratis checks en uitleg
 
 - [Kentekencheck]({SITE}/kentekencheck/): één keer een kenteken invullen en alles zien: APK-vervaldatum en vanaf wanneer keuren met behoud van datum kan, gebreken en adviespunten bij eerdere APK-keuringen, tellerstandoordeel, import, terugroepacties, trekgewicht (geremd en ongeremd) en de openbare RDW-gegevens.
-- [Checklist tweedehands auto kopen]({SITE}/checklist-tweedehands-auto/): gratis checklist (ook als PDF) voor bezichtiging, proefrit en papieren, wat mee te nemen naar de aankoopkeuring, wettelijke garantie en veelvoorkomende misverstanden.
+- [Checklist tweedehands auto kopen]({SITE}/checklist-tweedehands-auto/): gratis checklist (ook als PDF) voor bezichtiging, proefrit en papieren, veilig betalen, wettelijke garantie en veelvoorkomende misverstanden.
 - [Winterbandenmeter]({SITE}/winterbanden/): 7-gradenregel op basis van de weersverwachting voor Barneveld.
 - [Banden uitgelegd]({SITE}/bandencheck/): bandenmaat, DOT-code (leeftijd) en profieldiepte aflezen, met illustraties.
 - [Onderhoudswijzer]({SITE}/onderhoudswijzer/): kleine of grote beurt, en wanneer.
@@ -2198,7 +2098,7 @@ if __name__ == "__main__":
     contact()
     privacy()
     niet_gevonden()
-    aankoopkeuring()
+    doorsturen("aankoopkeuring", "checklist-tweedehands-auto/")
     kentekencheck()
     for oud in ("apk-check", "occasion-check", "terugroepactie-check", "trekgewicht-check"):
         doorsturen(oud, "kentekencheck/")

@@ -3,7 +3,7 @@
  "@type": "AutoRepair",
  "@id": "https://www.autoservicebarneveld.nl/#bedrijf",
  "name": "Autoservice Barneveld",
- "description": "Zelfstandige, universele garage in Barneveld voor APK, onderhoud, reparatie, diagnose, banden, uitlijnen, aircoservice en aankoopkeuringen. Alle merken, ook elektrisch. U spreekt direct de monteur die aan uw auto werkt.",
+ "description": "Zelfstandige, universele garage in Barneveld voor APK, onderhoud, reparatie, diagnose, banden, uitlijnen en aircoservice. Alle merken, ook elektrisch. U spreekt direct de monteur die aan uw auto werkt.",
  "url": "https://www.autoservicebarneveld.nl/",
  "logo": "https://www.autoservicebarneveld.nl/img/logo.png",
  "image": "https://www.autoservicebarneveld.nl/img/deelafbeelding.jpg",
@@ -69,8 +69,7 @@
   "Bandenservice",
   "Uitlijnen",
   "Aircoservice",
-  "Onderhoud elektrische auto's",
-  "Aankoopkeuring"
+  "Onderhoud elektrische auto's"
  ],
  "hasOfferCatalog": {
   "@type": "OfferCatalog",
@@ -128,15 +127,6 @@
      "name": "Elektrische auto",
      "url": "https://www.autoservicebarneveld.nl/elektrische-auto/",
      "description": "Regulier onderhoud, banden, remmen, ophanging, airco en APK voor elektrische auto's van alle merken."
-    }
-   },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Aankoopkeuring",
-     "url": "https://www.autoservicebarneveld.nl/aankoopkeuring/",
-     "description": "Een tweedehands auto vóór de koop onafhankelijk laten nakijken, met eerlijk advies van de monteur."
     }
    }
   ]

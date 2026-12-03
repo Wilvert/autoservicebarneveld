@@ -244,7 +244,7 @@
         if (a.wam_verzekerd === 'Nee') punten.push('De auto staat niet als verzekerd geregistreerd.');
         if (isImport(a)) punten.push('De auto is geïmporteerd; vraag naar de onderhoudshistorie.');
         if (punten.length) zetStatus('nu', 'Let op', 'Wij zien ' + (punten.length === 1 ? 'één aandachtspunt' : punten.length + ' aandachtspunten') + ' bij deze auto.', punten);
-        else zetStatus('geldig', 'Geen bijzonderheden', 'In de openbare gegevens zien wij geen bijzonderheden.', apkZin(s) + ' Een goede proefrit en een aankoopkeuring blijven verstandig.');
+        else zetStatus('geldig', 'Geen bijzonderheden', 'In de openbare gegevens zien wij geen bijzonderheden.', apkZin(s) + ' Een goede proefrit blijft verstandig.');
       } else {
         zetStatus(s.soort === 'verlopen' ? 'verlopen' : 'onbekend', 'Gevonden', naamVan(a) + ' (' + kentekenNetjes(a.kenteken) + ')', apkZin(s));
       }
@@ -756,11 +756,6 @@
   var omschrijving = venster.querySelector('.omschrijving');
   var omschrijvingLabel = omschrijving.querySelector('.omschrijving-label');
   var omschrijvingOptioneel = omschrijving.querySelector('.label-optioneel');
-  var checklistTip = venster.querySelector('.checklist-tip');
-  function aankoop() { return gekozenDiensten().indexOf('Aankoopkeuring') !== -1; }
-  function checklistKlaar() {
-    Array.prototype.forEach.call(venster.querySelectorAll('.checklist-klaar'), function (p) { p.hidden = !aankoop(); });
-  }
   function gekozenDiensten() {
     return Array.prototype.filter.call(dienstVinkjes, function (v) { return v.checked; })
       .map(function (v) { return v.value; });
@@ -780,7 +775,6 @@
       ? 'Bijv. piepende remmen, een lampje op het dashboard of een vreemd geluid'
       : 'Bijv. wanneer u de auto kunt brengen of iets wat we moeten weten';
     veld('omschrijving').required = nodig;
-    if (checklistTip) checklistTip.hidden = !aankoop();
     controleerDiensten();
   }
   Array.prototype.forEach.call(dienstVinkjes, function (v) {
@@ -926,7 +920,6 @@
       body: JSON.stringify(data)
     }).then(function (r) { return r.json(); }).then(function (antwoord) {
       if (String(antwoord.success) !== 'true') throw new Error(antwoord.message);
-      checklistKlaar();
       stapInvullen.hidden = true;
       stapKlaarMail.hidden = false;
     }).catch(function () {
@@ -952,7 +945,6 @@
 
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(whatsappTekst(blokken));
     linkOpnieuw.href = url;
-    checklistKlaar();
     stapInvullen.hidden = true;
     stapKlaar.hidden = false;
 

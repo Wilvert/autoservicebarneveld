@@ -2,7 +2,6 @@
 logo linksboven, veel wit, blauwe voetband met de bedrijfsgegevens.
 
   downloads/checklist-tweedehands-auto.pdf   uitgebreide checklist (zelfde tekst als de webpagina)
-  downloads/voorbereiding-aankoopkeuring.pdf korte lijst voor wie een aankoopkeuring plant
 
 Gebruik:  python3 bron/maak_pdf.py   (na bron/bouw.py; vraagt Playwright met Chromium)
 """
@@ -98,7 +97,7 @@ def checklist():
 <p class="intro">Vink af wat u heeft gecontroleerd. Doe vooraf de gratis kentekencheck op www.autoservicebarneveld.nl/kentekencheck en neem deze lijst mee naar de bezichtiging.</p>
 <div class="kolommen"><div>{"".join(blok(k, C[k]) for k in links)}</div><div>{"".join(blok(k, C[k]) for k in rechts)}</div></div>
 <div class="nieuwe-pagina kolommen">
-<div>{blok("Papieren en overschrijven", C["Papieren en overschrijven"])}<div class="blok" style="margin-top:5mm">{blok("Neem mee naar de aankoopkeuring", bouw.MEENEMEN)}</div></div>
+<div>{blok("Papieren en overschrijven", C["Papieren en overschrijven"])}</div>
 <div><div class="blok" style="margin-top:5mm">{blok("Betalen via de bank", C["Betalen via de bank"])}</div></div>
 </div>
 <h2>Waar heeft u recht op?</h2>
@@ -107,23 +106,9 @@ def checklist():
 <dl class="misverstanden">{"".join(f"<div><dt>{e(k)}</dt><dd>{e(t)}</dd></div>" for k, t in bouw.MISVERSTANDEN)}</dl>
 <div class="te-mooi"><h2>Te mooi om waar te zijn?</h2>
 <p><strong>Als iets te mooi lijkt om waar te zijn, is dat vaak ook zo.</strong> Wees extra voorzichtig als:</p>{lijst(bouw.TE_MOOI, "lijst-let-op")}</div>
-<div class="kader"><strong>Twijfelt u? Laat de auto even nakijken.</strong> Autoservice Barneveld is onafhankelijk: we verkopen zelf geen auto's en vertellen u eerlijk wat we zien. Op de brug, uitlezen en een proefrit. Bel of app {bouw.TEL}.</div>
+<div class="kader"><strong>Gratis kentekencheck.</strong> Zie vooraf de APK-datum, gemelde gebreken, de tellerstand en terugroepacties op www.autoservicebarneveld.nl/kentekencheck.</div>
 <p class="noot">Algemene informatie, geen juridisch advies. Twijfelt u over uw rechten? Kijk op ConsuWijzer of vraag het Juridisch Loket.</p>"""
     return pagina("Checklist tweedehands auto kopen", body)
-
-
-def voorbereiding():
-    (k1, vooraf), (k2, mee) = bouw.VOORBEREIDING
-    body = f"""<div class="ruim">
-<h1>Voorbereiding op uw aankoopkeuring</h1>
-<p class="intro">Fijn dat u de auto door ons laat nakijken. Het technische deel doen wij: op de brug, uitlezen en een proefrit. Met deze lijst regelt u vooraf de rest, zodat u na de keuring meteen een besluit kunt nemen.</p>
-<h2>{e(k1)}</h2>{lijst(vooraf)}
-<h2>{e(k2)}</h2>
-<p>Hoe meer we weten, hoe beter ons advies. Neem alles mee wat er is:</p>{lijst(mee)}
-<div class="kader"><strong>Uitgebreidere checklist nodig?</strong> Op www.autoservicebarneveld.nl/checklist-tweedehands-auto vindt u ook waar u bij de bezichtiging op let, hoe u veilig betaalt en waar u recht op heeft.</div>
-<p class="groet">Tot ziens in de werkplaats,<strong>Matthijs de Wilde</strong>Autoservice Barneveld</p>
-</div>"""
-    return pagina("Voorbereiding op uw aankoopkeuring", body)
 
 
 def maak(html, naam, pg):
@@ -143,5 +128,4 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page()
     maak(checklist(), "checklist-tweedehands-auto.pdf", pg)
-    maak(voorbereiding(), "voorbereiding-aankoopkeuring.pdf", pg)
     b.close()
