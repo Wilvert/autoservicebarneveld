@@ -1,3 +1,19 @@
+/* ---------- Gegevens uit het garageprogramma (prijzen, acties, gesloten dagen) ----------
+   Het garageprogramma schrijft data/programma.json. Eén keer ophalen, overal gebruiken. */
+var programmaGegevens = (function () {
+  'use strict';
+  var belofte = null;
+  return function () {
+    if (!belofte) {
+      belofte = (window.fetch ? fetch('/data/programma.json', { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }) : Promise.reject()).catch(function () { return {}; });
+    }
+    return belofte;
+  };
+}());
+
 /* Autoservice Barneveld: menu en afspraakvenster.
    Het venster verstuurt niets zelf: het opent WhatsApp met een ingevuld bericht,
    dat de bezoeker daar zelf verstuurt. Zonder JavaScript gaan de knoppen naar
@@ -622,6 +638,12 @@
     '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31',
     '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'
   ];
+  // Gesloten dagen uit het garageprogramma (data/programma.json) komen erbij.
+  programmaGegevens().then(function (g) {
+    (g.geslotenData || []).forEach(function (d) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && GEBLOKKEERDE_DATA.indexOf(d) < 0) GEBLOKKEERDE_DATA.push(d);
+    });
+  });
   var MAANDEN_VOORUIT = 4;
 
   var datumKnop = venster.querySelector('.datum-knop');
@@ -1018,5 +1040,55 @@
   'use strict';
   Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function (knop) {
     knop.addEventListener('click', function () { window.print(); });
+  });
+}());
+
+/* ---------- Prijzen en acties uit het garageprogramma tonen ---------- */
+(function () {
+  'use strict';
+  var prijsBlok = document.querySelector('[data-programma="prijzen"]');
+  var actieBlok = document.querySelector('[data-programma="acties"]');
+  if (!prijsBlok && !actieBlok) return;
+
+  function tekst(t) {
+    var d = document.createElement('div');
+    d.textContent = t == null ? '' : String(t);
+    return d.innerHTML;
+  }
+  function euro(b) {
+    var s = Number(b).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return '€ ' + s.replace(/,00$/, ',-');
+  }
+  function vandaag() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  programmaGegevens().then(function (g) {
+    if (prijsBlok && g.prijzen && g.prijzen.length) {
+      var groepen = {}, volgorde = [];
+      g.prijzen.forEach(function (p) {
+        var k = p.groep || 'Prijzen';
+        if (!groepen[k]) { groepen[k] = []; volgorde.push(k); }
+        groepen[k].push(p);
+      });
+      prijsBlok.innerHTML = volgorde.map(function (k) {
+        return '<h2>' + tekst(k) + '</h2><table class="prijzen"><tbody>' + groepen[k].map(function (p) {
+          return '<tr><th scope="row">' + tekst(p.dienst) + (p.toelichting ? '<small>' + tekst(p.toelichting) + '</small>' : '') +
+            '</th><td>' + (p.vanaf ? 'vanaf ' : '') + euro(p.prijs) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+      }).join('');
+    }
+    if (actieBlok) {
+      var nu = vandaag();
+      var lopend = (g.acties || []).filter(function (a) { return (!a.van || a.van <= nu) && (!a.tot || a.tot >= nu); });
+      if (lopend.length) {
+        actieBlok.innerHTML = '<div class="wrap">' + lopend.map(function (a) {
+          return '<div class="actie"><h2>' + tekst(a.titel) + '</h2><p>' + tekst(a.tekst) + '</p>' +
+            (a.tot ? '<p class="actie-tot">Geldig tot en met ' + tekst(a.tot.split('-').reverse().join('-')) + '</p>' : '') + '</div>';
+        }).join('') + '</div>';
+        actieBlok.hidden = false;
+      }
+    }
   });
 }());

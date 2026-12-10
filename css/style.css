@@ -770,3 +770,13 @@ p.banden-uitleg.banden-let-op { padding: 10px 12px; border-radius: 6px; backgrou
 .hero-apk:hover { text-decoration-color: var(--wit); }
 .kop-bel { display: none; width: 46px; height: 44px; border: 1px solid var(--grijs-40); border-radius: 6px; color: var(--blauw); place-items: center; }
 @media (max-width: 600px) { .kop-bel { display: grid; margin-left: auto; } .kop-bel + .menu-knop { margin-left: 0; } }
+
+/* ---------- Prijzen en acties uit het garageprogramma ---------- */
+table.prijzen { width: 100%; border-collapse: collapse; margin: 0 0 28px; }
+table.prijzen th, table.prijzen td { padding: 12px 0; border-bottom: 1px solid #e3e6ea; text-align: left; vertical-align: top; font-weight: 400; }
+table.prijzen td { text-align: right; white-space: nowrap; font-weight: 600; padding-left: 16px; }
+table.prijzen small { display: block; color: #6b7076; font-size: .9em; margin-top: 2px; }
+.acties .actie { border-left: 3px solid #0a467f; padding: 4px 0 4px 18px; margin: 0 0 16px; }
+.acties .actie h2 { font-size: 1.25rem; margin: 0 0 6px; }
+.acties .actie p { margin: 0 0 4px; }
+.acties .actie-tot { color: #6b7076; font-size: .9em; }

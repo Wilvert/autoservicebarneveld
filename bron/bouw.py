@@ -469,7 +469,7 @@ def voet(r):
       <h2>Diensten</h2>
       <ul>{diensten}<li><a href="{r}vervangend-vervoer/">Vervangend vervoer</a></li></ul>
       <h2 class="voet-sub">Meer</h2>
-      <ul><li><a href="{r}merken/">Alle merken</a></li><li><a href="{r}werkgebied/">Werkgebied</a></li><li><a href="{r}veelgestelde-vragen/">Veelgestelde vragen</a></li></ul>
+      <ul><li><a href="{r}merken/">Alle merken</a></li><li><a href="{r}werkgebied/">Werkgebied</a></li><li><a href="{r}veelgestelde-vragen/">Veelgestelde vragen</a></li><li><a href="{r}prijzen/">Prijzen</a></li></ul>
     </div>
     <p class="onder">© 2026 Autoservice Barneveld · KvK {KVK} · btw {BTW} · <a href="{r}privacy/">Privacyverklaring</a></p>
   </div>
@@ -528,6 +528,39 @@ def pagina_kop(r, h1, foto, kicker="", inleiding=""):
       {k}<h1>{h1}</h1>{i}
     </div>
   </section>"""
+
+
+# ------------------------------------------------------------------ gegevens uit het garageprogramma
+# Het garageprogramma schrijft data/programma.json (prijzen, acties, gesloten dagen).
+# Bij het bouwen komen de prijzen vast in de pagina (goed voor Google); js/site.js ververst
+# ze daarna uit hetzelfde bestand, zodat een wijziging uit het programma meteen zichtbaar is.
+def programma():
+    try:
+        return json.loads((ROOT / "data" / "programma.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"prijzen": [], "acties": [], "geslotenData": []}
+
+
+def euro(bedrag):
+    s = f"{float(bedrag):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return "€ " + s.replace(",00", ",-")
+
+
+def prijzen_html(prijzen):
+    if not prijzen:
+        return '<p>Vraag gerust naar de prijs: bel, app of mail ons. U hoort vooraf wat het kost.</p>'
+    groepen = {}
+    for p in prijzen:
+        groepen.setdefault(p.get("groep") or "Prijzen", []).append(p)
+    uit = []
+    for groep, regels in groepen.items():
+        rijen = ""
+        for p in regels:
+            noot = f"<small>{e(p['toelichting'])}</small>" if p.get("toelichting") else ""
+            vanaf = "vanaf " if p.get("vanaf") else ""
+            rijen += f'<tr><th scope="row">{e(p["dienst"])}{noot}</th><td>{vanaf}{euro(p["prijs"])}</td></tr>'
+        uit.append(f'<h2>{e(groep)}</h2><table class="prijzen"><tbody>{rijen}</tbody></table>')
+    return "".join(uit)
 
 
 def schrijf(pad, inhoud):
@@ -691,6 +724,8 @@ def homepage():
       <li><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g></svg></span><span><strong>Vervangend vervoer</strong>Leenauto of leenfiets</span></li>
     </ul>
   </section>
+
+  <section class="sectie acties" data-programma="acties" aria-label="Actueel" hidden></section>
 
   <section class="sectie" id="diensten" aria-labelledby="diensten-titel">
     <div class="wrap">
@@ -967,6 +1002,24 @@ def vervangend_vervoer():
         r, "vervangend-vervoer/", "Vervangend vervoer en leenauto Barneveld | Autoservice Barneveld",
         "Leenauto (elektrische Renault 5 of VW Caddy) of leenfiets terwijl uw auto bij ons in Barneveld staat.",
         "vervangend-vervoer", main))
+
+
+def prijzen():
+    r = "../"
+    main = f"""{pagina_kop(r, "Prijzen", "hero-contact", "Prijzen", "Heldere tarieven, inclusief btw. U hoort altijd vooraf wat het kost, en als er onderweg iets bij komt, neem ik eerst contact met u op.")}
+
+  <section class="sectie zonder-boven">
+    <div class="wrap artikel">
+      <div class="tekst" data-programma="prijzen">
+        {prijzen_html(programma().get("prijzen", []))}
+      </div>
+      {zijkaart(r)}
+    </div>
+  </section>"""
+    schrijf("prijzen/index.html", pagina(
+        r, "prijzen/", "Prijzen onderhoud, APK en reparatie | Autoservice Barneveld",
+        "Prijzen van Autoservice Barneveld voor APK, onderhoud, reparatie en meer. Inclusief btw, vooraf duidelijk.",
+        "prijzen", main))
 
 
 def contact():
@@ -2047,7 +2100,7 @@ def accu():
 
 def sitemap_en_llms():
     paden = ["", *[d[0] + "/" for d in DIENSTEN], "kentekencheck/", "checklist-tweedehands-auto/",
-             "winterbanden/", "bandencheck/", "onderhoudswijzer/", "dashboardlampjes/", "distributieriem/", "accu/", "hulp/", *[f"hulp/{k[0]}/" for k in KLACHTEN],
+             "prijzen/", "winterbanden/", "bandencheck/", "onderhoudswijzer/", "dashboardlampjes/", "distributieriem/", "accu/", "hulp/", *[f"hulp/{k[0]}/" for k in KLACHTEN],
              "handig/", "vervangend-vervoer/", "merken/", "werkgebied/", "veelgestelde-vragen/", "over-ons/", "contact/", "privacy/"]
     schrijf("sitemap.xml",
             '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -2104,6 +2157,7 @@ if __name__ == "__main__":
         dienstpagina(d)
     over_ons()
     vervangend_vervoer()
+    prijzen()
     merken()
     werkgebied()
     vragen()
